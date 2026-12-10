@@ -1,14 +1,9 @@
-use katana_render_contract::{
-    DiagramKind, RenderError, RenderInput, RenderKind, RenderOutput, Renderer,
-};
+use katana_render_contract::{DiagramKind, RenderError, RenderInput, RenderKind, Renderer};
 use serde_json::json;
 
 #[test]
 fn public_renderer_trait_and_error_are_usable_from_an_independent_crate() {
-    fn render(renderer: &dyn Renderer, input: &RenderInput) -> Result<RenderOutput, RenderError> {
-        renderer.render(input)
-    }
-    let _render = render;
+    let _render = <dyn Renderer as Renderer>::render;
     let kind: DiagramKind = RenderKind::PlantUml;
     assert_eq!(kind, DiagramKind::PlantUml);
     assert_eq!(

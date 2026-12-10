@@ -1,0 +1,8 @@
+{
+  "name": "katana-render-contract-validation",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "katana-render-validation": "github:HiroyukiFuruno/katana-render-validation#7838ce7aad13cee47a930523cec11a42dd05256e"
+  }
+}
